@@ -1,0 +1,179 @@
+/**
+ * @name midnight pywal
+ * @description a dark, customizable discord theme.
+ * @author refact0r
+ * @version 2.1.1
+ * @invite nz87hXyvcy
+ * @website https://github.com/refact0r/midnight-discord
+ * @source https://github.com/refact0r/midnight-discord/blob/master/themes/midnight.theme.css
+ * @authorId 508863359777505290
+ * @authorLink https://www.refact0r.dev
+*/
+
+/* import theme modules */
+@import url("https://refact0r.github.io/midnight-discord/build/midnight.css");
+
+body {
+    /* font options */
+    --font: "figtree"; /* change to '' for default discord font */
+    --code-font: ""; /* change to '' for default discord font */
+    font-weight: 400; /* normal text font weight. DOES NOT AFFECT BOLD TEXT */
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px; /* thickness of unread messages divider and highlighted message borders */
+    --border-thickness: 1px; /* thickness of borders around main panels. DOES NOT AFFECT OTHER BORDERS */
+
+    /* animation/transition options */
+    --animations: on; /* off: disable animations/transitions, on: enable animations/transitions */
+    --list-item-transition: 0.2s ease; /* transition for list items */
+    --dms-icon-svg-transition: 0.4s ease; /* transition for the dms icon */
+    --border-hover-transition: 0.2s ease; /* transition for borders when hovered */
+
+    /* top bar options */
+    --top-bar-height: var(
+        --gap
+    ); /* height of the top bar (discord default is 36px, old discord style is 24px, var(--gap) recommended if button position is set to titlebar) */
+    --top-bar-button-position: titlebar; /* off: default position, hide: hide buttons completely, serverlist: move inbox button to server list, titlebar: move inbox button to channel titlebar (will hide title) */
+    --top-bar-title-position: off; /* off: default centered position, hide: hide title completely, left: left align title (like old discord) */
+    --subtle-top-bar-title: off; /* off: default, on: hide the icon and use subtle text color (like old discord) */
+
+    /* window controls */
+    --custom-window-controls: on; /* off: default window controls, on: custom window controls */
+    --window-control-size: 14px; /* size of custom window controls */
+
+    /* dms button options */
+    --custom-dms-icon: custom; /* off: use default discord icon, hide: remove icon entirely, custom: use custom icon */
+    --dms-icon-svg-url: url("https://refact0r.github.io/midnight-discord/assets/Font_Awesome_5_solid_moon.svg"); /* icon svg url. MUST BE A SVG. */
+    --dms-icon-svg-size: 90%; /* size of the svg (css mask-size property) */
+    --dms-icon-color-before: var(--icon-subtle); /* normal icon color */
+    --dms-icon-color-after: var(
+        --white
+    ); /* icon color when button is hovered/selected */
+    --custom-dms-background: off; /* off to disable, image to use a background image (must set url variable below), color to use a custom color/gradient */
+    --dms-background-image-url: url(""); /* url of the background image */
+    --dms-background-image-size: cover; /* size of the background image (css background-size property) */
+    --dms-background-color: linear-gradient(
+        70deg,
+        var(--blue-2),
+        var(--purple-2),
+        var(--red-2)
+    ); /* fixed color/gradient (css background property) */
+
+    /* background image options */
+    --background-image: off; /* off: no background image, on: enable background image (must set url variable below) */
+    --background-image-url: url(""); /* url of the background image */
+
+    /* transparency/blur options */
+    /* NOTE: TO USE TRANSPARENCY/BLUR, YOU MUST HAVE TRANSPARENT BG COLORS. FOR EXAMPLE: --bg-4: hsla(220, 15%, 10%, 0.7); */
+    --transparency-tweaks: off; /* off: no changes, on: remove some elements for better transparency */
+    --remove-bg-layer: off; /* off: no changes, on: remove the base --bg-3 layer for use with window transparency (WILL OVERRIDE BACKGROUND IMAGE) */
+    --panel-blur: off; /* off: no changes, on: blur the background of panels */
+    --blur-amount: 12px; /* amount of blur */
+    --bg-floating: var(
+        --bg-3
+    ); /* set this to a more opaque color if floating panels look too transparent. only applies if panel blur is on  */
+
+    /* chatbar options */
+    --custom-chatbar: off; /* off: default chatbar, separated: chatbar separated from chat */
+    --chatbar-height: 47px; /* height of the chatbar (56px by default, 47px to align with user panel, 56px recommended for separated) */
+
+    /* other options */
+    --small-user-panel: on; /* off: default user panel, on: smaller user panel like in old discord */
+}
+
+/* color options */
+:root {
+    --colors: on;
+
+    /* text colors */
+    --text-0: {background};
+    --text-1: {foreground};
+    --text-2: color-mix(in srgb, {foreground} 82%, {background});
+    --text-3: color-mix(in srgb, {foreground} 68%, {background});
+    --text-4: color-mix(in srgb, {foreground} 50%, {background});
+    --text-5: color-mix(in srgb, {foreground} 32%, {background});
+
+    /* background and dark colors */
+    --bg-1: color-mix(in srgb, {background} 76%, {color19});
+    --bg-2: color-mix(in srgb, {background} 84%, {color19});
+    --bg-3: color-mix(in srgb, {background} 90%, {color19});
+    --bg-4: {background};
+    --hover: color-mix(in srgb, {color3} 16%, transparent);
+    --active: color-mix(in srgb, {color3} 26%, transparent);
+    --active-2: color-mix(in srgb, {color3} 38%, transparent);
+    --message-hover: color-mix(in srgb, black 12%, transparent);
+
+    /* accent colors */
+    --accent-1: {color11};
+    --accent-2: {color3};
+    --accent-3: {color3};
+    --accent-4: color-mix(in srgb, {color3} 82%, white);
+    --accent-5: color-mix(in srgb, {color3} 68%, black);
+    --accent-new: {color19};
+
+    --mention: linear-gradient(
+        to right,
+        color-mix(in srgb, {color3} 18%, transparent) 40%,
+        transparent
+    );
+    --mention-hover: linear-gradient(
+        to right,
+        color-mix(in srgb, {color3} 12%, transparent) 40%,
+        transparent
+    );
+    --reply: linear-gradient(
+        to right,
+        color-mix(in srgb, {foreground} 12%, transparent) 40%,
+        transparent
+    );
+    --reply-hover: linear-gradient(
+        to right,
+        color-mix(in srgb, {foreground} 8%, transparent) 40%,
+        transparent
+    );
+
+    /* status indicator colors */
+    --online: oklch(70% 0.11 170);
+    --dnd: oklch(70% 0.12 0);
+    --idle: oklch(75% 0.11 90);
+    --streaming: oklch(70% 0.11 310);
+    --offline: hsl(220, 15%, 40%);
+
+    /* border colors */
+    --border-light: color-mix(in srgb, {foreground} 8%, transparent);
+    --border: color-mix(in srgb, {foreground} 14%, transparent);
+    --border-hover: color-mix(in srgb, {color4} 22%, transparent);
+    --button-border: color-mix(in srgb, {foreground} 10%, transparent);
+
+    /* base colors */
+    --red-1: {color2};
+    --red-2: {color17};
+    --red-3: color-mix(in srgb, {color2} 82%, {background});
+    --red-4: color-mix(in srgb, {color2} 68%, {background});
+    --red-5: color-mix(in srgb, {color2} 54%, {background});
+
+    --green-1: {color20};
+    --green-2: {color4};
+    --green-3: color-mix(in srgb, {color4} 82%, {background});
+    --green-4: color-mix(in srgb, {color4} 68%, {background});
+    --green-5: color-mix(in srgb, {color4} 54%, {background});
+
+    --blue-1: {color18};
+    --blue-2: {color3};
+    --blue-3: color-mix(in srgb, {color3} 82%, {background});
+    --blue-4: color-mix(in srgb, {color3} 68%, {background});
+    --blue-5: color-mix(in srgb, {color3} 54%, {background});
+
+    --yellow-1: {color23};
+    --yellow-2: {color7};
+    --yellow-3: color-mix(in srgb, {color7} 82%, {background});
+    --yellow-4: color-mix(in srgb, {color7} 68%, {background});
+    --yellow-5: color-mix(in srgb, {color7} 54%, {background});
+
+    --purple-1: {color21};
+    --purple-2: {color5};
+    --purple-3: color-mix(in srgb, {color5} 82%, {background});
+    --purple-4: color-mix(in srgb, {color5} 68%, {background});
+    --purple-5: color-mix(in srgb, {color5} 54%, {background});
+}
