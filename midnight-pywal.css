@@ -86,94 +86,87 @@ body {
 :root {
     --colors: on;
 
-    /* text colors */
-    --text-0: {background};
-    --text-1: {foreground};
-    --text-2: color-mix(in srgb, {foreground} 82%, {background});
-    --text-3: color-mix(in srgb, {foreground} 68%, {background});
-    --text-4: color-mix(in srgb, {foreground} 50%, {background});
-    --text-5: color-mix(in srgb, {foreground} 32%, {background});
+    --accent: {foreground};
+    --background: {background};
 
-    /* background and dark colors */
-    --bg-1: color-mix(in srgb, {background} 76%, {color19});
-    --bg-2: color-mix(in srgb, {background} 84%, {color19});
-    --bg-3: color-mix(in srgb, {background} 90%, {color19});
-    --bg-4: {background};
-    --hover: color-mix(in srgb, {color3} 16%, transparent);
-    --active: color-mix(in srgb, {color3} 26%, transparent);
-    --active-2: color-mix(in srgb, {color3} 38%, transparent);
+    /* text colors */
+    --text-0: color-mix(in srgb, var(--accent), white 20%);
+    --text-1: var(--text-0);
+    --text-2: color-mix(in srgb, var(--accent) 70%, var(--background));
+    --text-3: color-mix(in srgb, var(--accent) 80%, var(--background));
+    --text-4: color-mix(in srgb, var(--accent) 60%, var(--background));
+    --text-5: color-mix(in srgb, var(--accent) 90%, var(--background));
+
+    /* background and dark colors - No pure black! */
+    --bg-1: color-mix(in srgb, var(--background) 90%, white);
+    --bg-2: color-mix(in srgb, var(--background) 84%, white);
+    --bg-3: color-mix(in srgb, var(--background) 92%, var(--accent));
+    --bg-4: var(--background);
+    --hover: color-mix(in srgb, var(--accent) 10%, transparent);
+    --active: color-mix(in srgb, var(--accent) 26%, transparent);
+    --active-2: color-mix(in srgb, var(--accent), transparent);
     --message-hover: color-mix(in srgb, black 12%, transparent);
 
     /* accent colors */
-    --accent-1: {color11};
-    --accent-2: {color3};
-    --accent-3: {color3};
-    --accent-4: color-mix(in srgb, {color3} 82%, white);
-    --accent-5: color-mix(in srgb, {color3} 68%, black);
-    --accent-new: {color19};
+    --accent-1: var(--accent);
+    --accent-2: color-mix(in srgb, var(--accent) 30%, black);
+    --accent-3: color-mix(in srgb, var(--accent) 40%, black);
+    --accent-4: color-mix(in srgb, var(--accent) 82%, black);
+    --accent-5: color-mix(in srgb, var(--accent) 68%, black);
+    --accent-new: var(--accent);
 
-    --mention: linear-gradient(
-        to right,
-        color-mix(in srgb, {color3} 18%, transparent) 40%,
-        transparent
-    );
-    --mention-hover: linear-gradient(
-        to right,
-        color-mix(in srgb, {color3} 12%, transparent) 40%,
-        transparent
-    );
-    --reply: linear-gradient(
-        to right,
-        color-mix(in srgb, {foreground} 12%, transparent) 40%,
-        transparent
-    );
-    --reply-hover: linear-gradient(
-        to right,
-        color-mix(in srgb, {foreground} 8%, transparent) 40%,
-        transparent
-    );
+    --mention: linear-gradient(to right, color-mix(in srgb, var(--background) 18%, transparent) 40%, transparent);
+    --mention-hover: linear-gradient(to right, color-mix(in srgb, var(--background) 12%, transparent) 40%, transparent);
+    --reply: linear-gradient(to right, color-mix(in srgb, var(--accent) 12%, transparent) 40%, transparent);
+    --reply-hover: linear-gradient(to right, color-mix(in srgb, var(--accent) 8%, transparent) 40%, transparent);
+
+    /* border colors */
+    --border-light: color-mix(in srgb, var(--background), transparent);
+    --border: color-mix(in srgb, var(--background), transparent);
+    --border-hover: color-mix(in srgb, var(--background) 22%, transparent);
+    --button-border: color-mix(in srgb, var(--background) 10%, transparent);
 
     /* status indicator colors */
-    --online: oklch(70% 0.11 170);
-    --dnd: oklch(70% 0.12 0);
-    --idle: oklch(75% 0.11 90);
-    --streaming: oklch(70% 0.11 310);
-    --offline: hsl(220, 15%, 40%);
+    --online: var(#40a258); /* change to #40a258 for default */
+    --dnd: var(#d83a41); /* change to #d83a41 for default */
+    --idle: var(#cc954c); /* change to #cc954c for default */
+    --streaming: var(#9147ff); /* change to #9147ff for default */
+    --offline: var(#82838b); /* change to #82838b for default offline color */
 
     /* border colors */
     --border-light: color-mix(in srgb, {foreground} 8%, transparent);
     --border: color-mix(in srgb, {foreground} 14%, transparent);
-    --border-hover: color-mix(in srgb, {color4} 22%, transparent);
+    --border-hover: color-mix(in srgb, {color2} 22%, transparent);
     --button-border: color-mix(in srgb, {foreground} 10%, transparent);
 
     /* base colors */
-    --red-1: {color2};
-    --red-2: {color17};
-    --red-3: color-mix(in srgb, {color2} 82%, {background});
-    --red-4: color-mix(in srgb, {color2} 68%, {background});
-    --red-5: color-mix(in srgb, {color2} 54%, {background});
+    --red-1: oklch(75% 0.12 0);
+    --red-2: oklch(70% 0.12 0);
+    --red-3: oklch(65% 0.12 0);
+    --red-4: oklch(60% 0.12 0);
+    --red-5: oklch(55% 0.12 0);
 
-    --green-1: {color20};
-    --green-2: {color4};
-    --green-3: color-mix(in srgb, {color4} 82%, {background});
-    --green-4: color-mix(in srgb, {color4} 68%, {background});
-    --green-5: color-mix(in srgb, {color4} 54%, {background});
+    --green-1: oklch(75% 0.11 170);
+    --green-2: oklch(70% 0.11 170);
+    --green-3: oklch(65% 0.11 170);
+    --green-4: oklch(60% 0.11 170);
+    --green-5: oklch(55% 0.11 160);
 
-    --blue-1: {color18};
-    --blue-2: {color3};
-    --blue-3: color-mix(in srgb, {color3} 82%, {background});
-    --blue-4: color-mix(in srgb, {color3} 68%, {background});
-    --blue-5: color-mix(in srgb, {color3} 54%, {background});
+    --blue-1: oklch(75% 0.1 215);
+    --blue-2: oklch(70% 0.1 215);
+    --blue-3: oklch(65% 0.1 215);
+    --blue-4: oklch(60% 0.1 215);
+    --blue-5: oklch(55% 0.1 215);
 
-    --yellow-1: {color23};
-    --yellow-2: {color7};
-    --yellow-3: color-mix(in srgb, {color7} 82%, {background});
-    --yellow-4: color-mix(in srgb, {color7} 68%, {background});
-    --yellow-5: color-mix(in srgb, {color7} 54%, {background});
+    --yellow-1: oklch(80% 0.11 90);
+    --yellow-2: oklch(75% 0.11 90);
+    --yellow-3: oklch(70% 0.11 90);
+    --yellow-4: oklch(65% 0.11 90);
+    --yellow-5: oklch(60% 0.11 90);
 
-    --purple-1: {color21};
-    --purple-2: {color5};
-    --purple-3: color-mix(in srgb, {color5} 82%, {background});
-    --purple-4: color-mix(in srgb, {color5} 68%, {background});
-    --purple-5: color-mix(in srgb, {color5} 54%, {background});
+    --purple-1: oklch(75% 0.11 310);
+    --purple-2: oklch(70% 0.11 310);
+    --purple-3: oklch(65% 0.11 310);
+    --purple-4: oklch(60% 0.11 310);
+    --purple-5: oklch(55% 0.11 310);
 }
